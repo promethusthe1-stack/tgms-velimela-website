@@ -5,6 +5,20 @@ import path from "node:path";
 
 import { cacheLife, cacheTag } from "next/cache";
 
+const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
+const IS_BLOB_MODE = Boolean(BLOB_TOKEN);
+
+type BlobClient = typeof import("@vercel/blob");
+
+let blobClientPromise: Promise<BlobClient> | null = null;
+
+async function getBlobClient(): Promise<BlobClient> {
+  blobClientPromise ??= import("@vercel/blob");
+  return blobClientPromise;
+}
+
+const DB_BLOB_KEY = "cms-data.json";
+
 export type StaffCategory = "leadership" | "teaching" | "non-teaching";
 
 export type StaffMember = {
@@ -91,6 +105,29 @@ async function ensureStorage(): Promise<void> {
 }
 
 async function readDatabase(): Promise<CmsDatabase> {
+  if (IS_BLOB_MODE) {
+    try {
+      const { list } = await getBlobClient();
+      const { blobs } = await list({ prefix: DB_BLOB_KEY, limit: 1 });
+      if (blobs.length === 0) {
+        return { ...INITIAL_DB };
+      }
+      const response = await fetch(blobs[0].url, { cache: "no-store" });
+      const parsed = (await response.json()) as Partial<CmsDatabase>;
+      return {
+        staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+        gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [],
+        notices: Array.isArray(parsed.notices) ? parsed.notices : [],
+        albumVideos: Array.isArray(parsed.albumVideos)
+          ? parsed.albumVideos
+          : [],
+        principal: parsed.principal ?? null,
+      };
+    } catch {
+      return { ...INITIAL_DB };
+    }
+  }
+
   await ensureStorage();
   try {
     const raw = await readFile(DB_PATH, "utf8");
@@ -103,17 +140,23 @@ async function readDatabase(): Promise<CmsDatabase> {
       principal: parsed.principal ?? null,
     };
   } catch {
-    return {
-      staff: [],
-      gallery: [],
-      notices: [],
-      albumVideos: [],
-      principal: null,
-    };
+    return { ...INITIAL_DB };
   }
 }
 
 async function writeDatabase(db: CmsDatabase): Promise<void> {
+  if (IS_BLOB_MODE) {
+    const { put } = await getBlobClient();
+    await put(DB_BLOB_KEY, JSON.stringify(db, null, 2), {
+      access: "public",
+      contentType: "application/json",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      token: BLOB_TOKEN,
+    });
+    return;
+  }
+
   await ensureStorage();
   await writeFile(DB_PATH, JSON.stringify(db, null, 2), "utf8");
 }
@@ -214,8 +257,19 @@ export async function saveUploadedFile(
   }
 
   const filename = `${prefix}-${Date.now()}-${randomUUID().slice(0, 8)}${ext}`;
-  const destination = path.join(UPLOADS_DIR, filename);
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (IS_BLOB_MODE) {
+    const { put } = await getBlobClient();
+    const blob = await put(`uploads/${filename}`, buffer, {
+      access: "public",
+      contentType: file.type,
+      token: BLOB_TOKEN,
+    });
+    return blob.url;
+  }
+
+  const destination = path.join(UPLOADS_DIR, filename);
   await writeFile(destination, buffer);
 
   return `/api/uploads/${filename}`;
@@ -229,7 +283,21 @@ export async function saveUploadedImage(
 }
 
 export async function removeUploadedImage(url: string | null): Promise<void> {
-  if (!url || !url.startsWith("/api/uploads/")) {
+  if (!url) {
+    return;
+  }
+
+  if (url.startsWith("http")) {
+    try {
+      const { del } = await getBlobClient();
+      await del(url, { token: BLOB_TOKEN });
+    } catch {
+      // Ignore deletion failures in blob mode
+    }
+    return;
+  }
+
+  if (!url.startsWith("/api/uploads/")) {
     return;
   }
   const filename = path.basename(url);
