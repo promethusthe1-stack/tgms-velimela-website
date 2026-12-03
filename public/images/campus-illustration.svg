@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrated school campus placeholder</title>
+  <desc id="desc">A stylized illustration of a school building used as a temporary hero image until an approved campus photograph is supplied.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbe9ef"/>
+      <stop offset="0.6" stop-color="#edf2ef"/>
+      <stop offset="1" stop-color="#f4ead9"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d47a50"/>
+      <stop offset="1" stop-color="#a94e32"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb8b7"/>
+      <stop offset="0.5" stop-color="#789a9c"/>
+      <stop offset="1" stop-color="#557d82"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c8d76"/>
+      <stop offset="1" stop-color="#796b58"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1260" cy="130" r="150" fill="#f5c866" opacity="0.2"/>
+  <circle cx="1260" cy="130" r="95" fill="#f5c866" opacity="0.25"/>
+
+  <g opacity="0.55" fill="#c8d4cf">
+    <path d="M0 470c120-32 205-32 316-2 96 26 163 29 273 3 102-24 196-23 304 0 92 20 147 19 243 1 153-28 314 12 464 54v374H0Z"/>
+  </g>
+
+  <g fill="#55766a" opacity="0.64">
+    <circle cx="118" cy="440" r="95"/>
+    <circle cx="228" cy="470" r="75"/>
+    <circle cx="36" cy="493" r="68"/>
+    <circle cx="1420" cy="430" r="105"/>
+    <circle cx="1540" cy="480" r="82"/>
+    <circle cx="1320" cy="486" r="66"/>
+  </g>
+  <g fill="#436356" opacity="0.5">
+    <rect x="104" y="472" width="18" height="155" rx="6"/>
+    <rect x="222" y="493" width="16" height="139" rx="6"/>
+    <rect x="1418" y="478" width="20" height="158" rx="6"/>
+    <rect x="1532" y="510" width="17" height="124" rx="6"/>
+  </g>
+
+  <rect y="760" width="1600" height="140" fill="url(#ground)"/>
+  <path d="M0 760h1600" stroke="#b8a78f" stroke-width="5" opacity="0.8"/>
+
+  <g>
+    <rect x="170" y="268" width="1260" height="510" rx="4" fill="#b25d3d"/>
+    <rect x="170" y="268" width="1260" height="22" fill="#e5d1ad"/>
+    <rect x="170" y="290" width="1260" height="10" fill="#8e402a"/>
+
+    <rect x="196" y="300" width="1208" height="460" fill="url(#wall)"/>
+    <rect x="196" y="300" width="1208" height="16" fill="#e5d1ad" opacity="0.9"/>
+
+    <g fill="#f0d7ac">
+      <rect x="218" y="330" width="26" height="404" opacity="0.8"/>
+      <rect x="492" y="330" width="26" height="404" opacity="0.8"/>
+      <rect x="1082" y="330" width="26" height="404" opacity="0.8"/>
+      <rect x="1356" y="330" width="26" height="404" opacity="0.8"/>
+    </g>
+
+    <g>
+      <g fill="#ead2aa">
+        <rect x="258" y="356" width="148" height="104" rx="2"/>
+        <rect x="442" y="356" width="148" height="104" rx="2"/>
+        <rect x="1010" y="356" width="148" height="104" rx="2"/>
+        <rect x="1194" y="356" width="148" height="104" rx="2"/>
+
+        <rect x="258" y="496" width="148" height="104" rx="2"/>
+        <rect x="442" y="496" width="148" height="104" rx="2"/>
+        <rect x="1010" y="496" width="148" height="104" rx="2"/>
+        <rect x="1194" y="496" width="148" height="104" rx="2"/>
+
+        <rect x="258" y="636" width="148" height="104" rx="2"/>
+        <rect x="442" y="636" width="148" height="104" rx="2"/>
+        <rect x="1010" y="636" width="148" height="104" rx="2"/>
+        <rect x="1194" y="636" width="148" height="104" rx="2"/>
+      </g>
+      <g fill="url(#glass)">
+        <rect x="270" y="368" width="124" height="80"/>
+        <rect x="454" y="368" width="124" height="80"/>
+        <rect x="1022" y="368" width="124" height="80"/>
+        <rect x="1206" y="368" width="124" height="80"/>
+
+        <rect x="270" y="508" width="124" height="80"/>
+        <rect x="454" y="508" width="124" height="80"/>
+        <rect x="1022" y="508" width="124" height="80"/>
+        <rect x="1206" y="508" width="124" height="80"/>
+
+        <rect x="270" y="648" width="124" height="80"/>
+        <rect x="454" y="648" width="124" height="80"/>
+        <rect x="1022" y="648" width="124" height="80"/>
+        <rect x="1206" y="648" width="124" height="80"/>
+      </g>
+      <g fill="#d9e1d7" opacity="0.34">
+        <rect x="270" y="368" width="124" height="18"/>
+        <rect x="454" y="368" width="124" height="18"/>
+        <rect x="1022" y="368" width="124" height="18"/>
+        <rect x="1206" y="368" width="124" height="18"/>
+
+        <rect x="270" y="508" width="124" height="18"/>
+        <rect x="454" y="508" width="124" height="18"/>
+        <rect x="1022" y="508" width="124" height="18"/>
+        <rect x="1206" y="508" width="124" height="18"/>
+
+        <rect x="270" y="648" width="124" height="18"/>
+        <rect x="454" y="648" width="124" height="18"/>
+        <rect x="1022" y="648" width="124" height="18"/>
+        <rect x="1206" y="648" width="124" height="18"/>
+      </g>
+    </g>
+
+    <g>
+      <rect x="640" y="310" width="320" height="468" fill="#e7d3ae"/>
+      <rect x="658" y="330" width="284" height="448" fill="#c96843"/>
+      <rect x="658" y="330" width="284" height="18" fill="#f0dfbc"/>
+      <rect x="700" y="372" width="200" height="74" rx="2" fill="#f5e8cd"/>
+      <text x="800" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#8c472f" letter-spacing="1.6">TELANGANA MODEL SCHOOL</text>
+      <text x="800" y="432" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9c6a4a" letter-spacing="2.2">SCHOOL CAMPUS · PREVIEW</text>
+
+      <g fill="#f0dfbc">
+        <rect x="678" y="472" width="34" height="288"/>
+        <rect x="735" y="472" width="34" height="288"/>
+        <rect x="830" y="472" width="34" height="288"/>
+        <rect x="888" y="472" width="34" height="288"/>
+      </g>
+      <g fill="#ba5a3b">
+        <rect x="680" y="482" width="30" height="270"/>
+        <rect x="737" y="482" width="30" height="270"/>
+        <rect x="832" y="482" width="30" height="270"/>
+        <rect x="890" y="482" width="30" height="270"/>
+      </g>
+
+      <rect x="778" y="540" width="44" height="220" rx="2" fill="#5a3229"/>
+      <circle cx="812" cy="656" r="2.6" fill="#f0d7ac"/>
+      <rect x="760" y="510" width="80" height="18" fill="#e7d3ae"/>
+
+      <path d="M620 332h360l-24 22H644Z" fill="#f2e4c8"/>
+      <rect x="620" y="354" width="360" height="14" fill="#b25d3d"/>
+    </g>
+
+    <g fill="#f0d7ac">
+      <rect x="170" y="756" width="1260" height="22"/>
+      <rect x="620" y="778" width="360" height="18"/>
+      <rect x="580" y="796" width="440" height="18"/>
+      <rect x="530" y="814" width="540" height="18"/>
+    </g>
+  </g>
+
+  <g opacity="0.2" fill="#f5e7c9">
+    <rect x="0" y="0" width="1600" height="900" filter="url(#blur)"/>
+  </g>
+  <rect width="1600" height="900" fill="#0b2a4a" opacity="0.22"/>
+</svg>
