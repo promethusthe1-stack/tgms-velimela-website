@@ -125,6 +125,109 @@ html.contrast-high iframe {
   }
 }
 
+/* Dark mode */
+html.dark-mode {
+  background: #0a1626;
+  color-scheme: dark;
+}
+
+html.dark-mode body {
+  background: #0a1626;
+}
+
+html.dark-mode .bg-white {
+  background-color: #101f33 !important;
+}
+html.dark-mode .bg-paper {
+  background-color: #0c1a2b !important;
+}
+html.dark-mode .bg-mist {
+  background-color: #0e1d30 !important;
+}
+html.dark-mode .bg-paper\/60,
+html.dark-mode .hover\:bg-paper\/60:hover {
+  background-color: #10223a !important;
+}
+html.dark-mode .bg-paper\/65 {
+  background-color: #10223a !important;
+}
+html.dark-mode .bg-navy-50 {
+  background-color: #152741 !important;
+}
+html.dark-mode .bg-navy-100 {
+  background-color: #1a2f4c !important;
+}
+html.dark-mode .hover\:bg-navy-50:hover {
+  background-color: #152741 !important;
+}
+html.dark-mode .hover\:bg-navy-100:hover {
+  background-color: #1a2f4c !important;
+}
+
+html.dark-mode .text-navy-950 {
+  color: #e8eef6 !important;
+}
+html.dark-mode .text-navy-900 {
+  color: #dce6f2 !important;
+}
+html.dark-mode .text-navy-800 {
+  color: #c9d6e6 !important;
+}
+html.dark-mode .text-navy-700 {
+  color: #b7c6da !important;
+}
+html.dark-mode .text-slate-700 {
+  color: #aebfd4 !important;
+}
+html.dark-mode .text-slate-600 {
+  color: #9fb2c9 !important;
+}
+html.dark-mode .text-slate-500 {
+  color: #8aa0b8 !important;
+}
+html.dark-mode .text-saffron-800 {
+  color: #ffc95c !important;
+}
+
+html.dark-mode .border-navy-100 {
+  border-color: #233850 !important;
+}
+html.dark-mode .border-navy-200 {
+  border-color: #2c4360 !important;
+}
+html.dark-mode .border-slate-200 {
+  border-color: #29405c !important;
+}
+html.dark-mode .border-slate-300 {
+  border-color: #31496a !important;
+}
+html.dark-mode .border-navy-100\/80 {
+  border-color: #233850 !important;
+}
+html.dark-mode .border-saffron-200 {
+  border-color: #4b3a12 !important;
+}
+
+html.dark-mode .divide-navy-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #233850 !important;
+}
+html.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1d3350 !important;
+}
+
+html.dark-mode .shadow-soft,
+html.dark-mode .shadow-card {
+  --tw-shadow-color: rgba(0, 0, 0, 0.55);
+}
+
+html.dark-mode img {
+  filter: brightness(0.92);
+}
+
+html.dark-mode .bg-\[#f3f5f8\] {
+  background-color: #0d2033 !important;
+}
+
 .ticker-track {
   animation: ticker-scroll 42s linear infinite;
 }

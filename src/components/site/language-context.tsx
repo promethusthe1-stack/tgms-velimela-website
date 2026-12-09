@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 
 type Language = "en" | "te";
 
@@ -35,6 +36,8 @@ function subscribe(listener: () => void) {
 function emitChange() {
   for (const listener of listeners) listener();
 }
+
+import { teDictionary } from "@/lib/te-dictionary";
 
 const LanguageContext = createContext<{
   language: Language;
@@ -89,7 +92,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>
+      <DomTranslator />
+      {children}
+    </LanguageContext.Provider>
   );
 }
 
@@ -97,8 +103,69 @@ export function useLanguage() {
   return useContext(LanguageContext);
 }
 
-export function LanguageToggle() {
-  const { language, setLanguage } = useLanguage();
+/**
+ * When Telugu is selected, replaces matching text nodes across the whole
+ * page (headings, paragraphs, buttons, labels) with Telugu translations.
+ * Strings without a dictionary entry stay in English.
+ */
+function DomTranslator() {
+  const { language } = useLanguage();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (language !== "te") {
+      return;
+    }
+
+    const translateNode = (node: Node) => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const text = node.nodeValue?.trim();
+      if (!text) return;
+      const translated = teDictionary[text];
+      if (translated && translated !== text) {
+        node.nodeValue = node.nodeValue?.replace(text, translated) ?? null;
+      }
+    };
+
+    const walk = () => {
+      const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+      );
+      // Skip nodes inside the language toggle itself.
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const parent = node.parentElement;
+        if (!parent) continue;
+        if (parent.closest("[data-no-translate]")) continue;
+        translateNode(node);
+      }
+    };
+
+    walk();
+
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      walk();
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
+    return () => observer.disconnect();
+  }, [language, pathname]);
+
+  return null;
+}
+
+export function LanguageToggle() {  const { language, setLanguage } = useLanguage();
 
   return (
     <div

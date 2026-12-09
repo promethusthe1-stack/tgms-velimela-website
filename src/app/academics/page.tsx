@@ -1,5 +1,6 @@
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, FileText, Leaf } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ContentNotice } from "@/components/site/content-notice";
@@ -19,6 +20,15 @@ const weeklyMenu = [
   { day: "Thursday", menu: "Rice, vegetable curry and rasam" },
   { day: "Friday", menu: "Rice, dal, curd and a fry, with egg" },
   { day: "Saturday", menu: "Rice, sambar and a sweet" },
+];
+
+const breakfastItems = [
+  "Dosa With Chutney",
+  "Idly With Sambar",
+  "Poori With Aloo Kurma",
+  "Bonda With Chutney",
+  "Millet Upma With Chutney",
+  "Millet Idli With Sambar",
 ];
 import {
   academicPathways,
@@ -353,6 +363,42 @@ export default function AcademicsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-12">
+            <h3 className="font-serif text-2xl font-semibold text-navy-950">
+              Breakfast Scheme
+            </h3>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+              A Total Of Six Types Of Food Will Be Served Under The Breakfast
+              Scheme:
+            </p>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+              <div className="rounded-lg border border-saffron-200 bg-saffron-50/70 p-5">
+                <ul className="space-y-2 text-sm font-semibold text-navy-900">
+                  {breakfastItems.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <Leaf
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-green-700"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="overflow-hidden rounded-xl border border-navy-100 bg-white">
+                <Image
+                  src="/images/breakfast-scheme.jpg"
+                  alt="Telangana Breakfast Scheme: six food types and their serving quantities for Classes 1–5 and 6–10"
+                  width={1086}
+                  height={657}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
           </div>
         </Container>
       </section>

@@ -6,8 +6,10 @@ const SCALES = [100, 112.5, 125] as const;
 type Scale = (typeof SCALES)[number];
 
 type Contrast = "normal" | "high";
+type Theme = "light" | "dark";
 
 const contrastListeners = new Set<() => void>();
+const themeListeners = new Set<() => void>();
 
 function getContrastSnapshot(): Contrast {
   if (typeof window === "undefined") return "normal";
@@ -40,12 +42,45 @@ function setContrastMode(mode: Contrast) {
   emitContrastChange();
 }
 
+function getThemeSnapshot(): Theme {
+  if (typeof window === "undefined") return "light";
+  return window.localStorage.getItem("tgms-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
+function getThemeServerSnapshot(): Theme {
+  return "light";
+}
+
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener);
+  return () => {
+    themeListeners.delete(listener);
+  };
+}
+
+function emitThemeChange() {
+  for (const listener of themeListeners) listener();
+}
+
+function setThemeMode(mode: Theme) {
+  window.localStorage.setItem("tgms-theme", mode);
+  document.documentElement.classList.toggle("dark-mode", mode === "dark");
+  emitThemeChange();
+}
+
 export function AccessibilityControls() {
   const [scale, setScale] = useState<Scale>(100);
   const contrast = useSyncExternalStore(
     subscribeContrast,
     getContrastSnapshot,
     getContrastServerSnapshot,
+  );
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
   );
 
   useEffect(() => {
@@ -58,6 +93,30 @@ export function AccessibilityControls() {
 
   return (
     <div className="flex items-center gap-2">
+      <div
+        className="flex items-center overflow-hidden rounded border border-slate-300 bg-white"
+        role="group"
+        aria-label="Colour theme"
+      >
+        <button
+          type="button"
+          aria-label="Light mode"
+          aria-pressed={theme === "light"}
+          onClick={() => theme === "dark" && setThemeMode("light")}
+          className="flex h-6 items-center px-2 text-[0.68rem] font-bold text-navy-900 transition hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-saffron-500 aria-pressed:bg-navy-900 aria-pressed:text-white"
+        >
+          ☀
+        </button>
+        <button
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed={theme === "dark"}
+          onClick={() => theme === "light" && setThemeMode("dark")}
+          className="flex h-6 items-center border-l border-slate-200 px-2 text-[0.68rem] font-bold text-navy-900 transition hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-saffron-500 aria-pressed:bg-navy-900 aria-pressed:text-white"
+        >
+          🌙
+        </button>
+      </div>
       <div
         className="flex items-center overflow-hidden rounded border border-slate-300 bg-white"
         role="group"
